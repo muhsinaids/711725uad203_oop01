@@ -2,11 +2,21 @@ class Book:
     def __init__(self, title, author, copies=1):
         self.title = title
         self.author = author
-        self._copies = copies
+        self.copies = copies
+
+    @property
+    def copies(self):
+        return self._copies
+
+    @copies.setter
+    def copies(self, value):
+        if value < 0:
+            raise ValueError("Copies cannot be negative")
+        self._copies = value
 
     @property
     def available(self):
-        return self._copies
+        return self._copies > 0
 
     def borrow(self):
         if self._copies > 0:
@@ -18,7 +28,7 @@ class Book:
         self._copies += 1
 
     def describe(self):
-        return f"{self.title} by {self.author} ({self.available} available)"
+        return f"{self.title} by {self.author} ({self._copies} available)"
 
     @classmethod
     def from_line(cls, line):
